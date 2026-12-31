@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "cs2mod",
+  "version": "${version}",
+  "name": "CS2 Mod",
+  "description": "Butterfly knife with CS2-style inspect animation and skins",
+  "authors": ["CS2ModDev"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.cs2mod.CS2Mod"],
+    "client": ["com.cs2mod.CS2ModClient"]
+  },
+  "mixins": ["cs2mod.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1",
+    "java": ">=21"
+  }
+}
