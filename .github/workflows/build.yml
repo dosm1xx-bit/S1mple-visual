@@ -9,14 +9,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Arrange files
         run: |
-          mkdir -p src/main/java/com/cs2mod/mixin \
+          mkdir -p src/main/java/com/cs2mod \
                   src/main/resources/assets/cs2mod/lang \
                   src/main/resources/assets/cs2mod/models/item \
                   src/main/resources/assets/cs2mod/textures/item
           mv CS2Mod.java CS2ModClient.java InspectAnimation.java SkinMenuScreen.java \
              ButterflyKnifeItem.java ModItems.java SkinManager.java \
              src/main/java/com/cs2mod/
-          mv HeldItemRendererMixin.java src/main/java/com/cs2mod/mixin/
           mv fabric.mod.json cs2mod.mixins.json src/main/resources/
           mv en_us.json ru_ru.json src/main/resources/assets/cs2mod/lang/
           mv butterfly_knife.json src/main/resources/assets/cs2mod/models/item/
