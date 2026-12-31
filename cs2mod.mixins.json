@@ -1,8 +1,11 @@
 {
   "required": true,
+  "minVersion": "0.8",
   "package": "com.cs2mod.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
-  "client": ["HeldItemRendererMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }
