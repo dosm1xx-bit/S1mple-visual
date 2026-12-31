@@ -1,0 +1,39 @@
+name: Build CS2 Mod
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arrange files
+        run: |
+          mkdir -p src/main/java/com/cs2mod/mixin \
+                  src/main/resources/assets/cs2mod/lang \
+                  src/main/resources/assets/cs2mod/models/item \
+                  src/main/resources/assets/cs2mod/textures/item
+          mv CS2Mod.java CS2ModClient.java InspectAnimation.java SkinMenuScreen.java \
+             ButterflyKnifeItem.java ModItems.java SkinManager.java \
+             src/main/java/com/cs2mod/
+          mv HeldItemRendererMixin.java src/main/java/com/cs2mod/mixin/
+          mv fabric.mod.json cs2mod.mixins.json src/main/resources/
+          mv en_us.json ru_ru.json src/main/resources/assets/cs2mod/lang/
+          mv butterfly_knife.json src/main/resources/assets/cs2mod/models/item/
+          mv butterfly_knife.png src/main/resources/assets/cs2mod/textures/item/
+          echo "=== Структура проекта ==="
+          find . -type f -not -path "./.git/*"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build
+        run: gradle build --no-daemon
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: cs2mod
+          path: build/libs/*.jar
